@@ -1,7 +1,5 @@
 package subsystems;
 
-import static subsystems.intake.Mode.OFF;
-import static subsystems.intake.Mode.ON;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -17,6 +15,8 @@ public class intake {
     {
         ON, OFF
     }
+    public Mode mode = Mode.OFF;
+
     public intake(HardwareMap hardwareMap) {
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         intake.setDirection(DcMotorSimple.Direction.FORWARD);
