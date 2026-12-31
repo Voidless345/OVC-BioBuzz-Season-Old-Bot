@@ -1,4 +1,4 @@
-package Autonomous;
+package org.firstinspires.ftc.teamcode.Autonomous;
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
@@ -10,9 +10,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.pedropathing.ivy.Scheduler;
 //import com.bylazar.gamepad.GamepadManager;
-//import com.bylazar.gamepad.PanelsGamepad;
-//import com.bylazar.telemetry.PanelsTelemetry;
-//import com.bylazar.telemetry.TelemetryManager;
+
 
     @TeleOp(name = "opmodeSofie")
     public class opmodeSofie extends OpMode {
@@ -25,7 +23,7 @@ import com.pedropathing.ivy.Scheduler;
         private DcMotorEx shooter = null;
 
 
-        private Gamepad panelsGamepad;
+
 
 
         @Override
@@ -59,15 +57,15 @@ import com.pedropathing.ivy.Scheduler;
             rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-            Scheduler.schedule(intake.periodic(), midtake.periodic(), shooter.periodic());
+
         }
 
         @Override
         ///Liora's version of the code, how to explain in words?
         public void loop() {
-            double y = -panelsGamepad.left_stick_y;
-            double x = panelsGamepad.left_stick_x * 1.1;
-            double rx = panelsGamepad.right_stick_x;
+            double y = -gamepad1.left_stick_y;
+            double x = gamepad1.left_stick_x * 1.1;
+            double rx = gamepad1.right_stick_x;
 
             double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1);
             double frontLeftPower = (y + x + rx) / denominator;
@@ -80,22 +78,22 @@ import com.pedropathing.ivy.Scheduler;
             rightFront.setPower(frontRightPower);
             rightBack.setPower(backRightPower);
 
-            if (panelsGamepad.right_trigger > 0.1) {
-                intake.setPower(panelsGamepad.right_trigger);
-                midtake.setPower(panelsGamepad.right_trigger);
+            if (gamepad1.right_trigger > 0.1) {
+                intake.setPower(gamepad1.right_trigger);
+                midtake.setPower(gamepad1.right_trigger);
 
-            } else if (panelsGamepad.left_trigger > 0.1) {
-                intake.setPower(-panelsGamepad.left_trigger); //launching
-                midtake.setPower(-panelsGamepad.left_trigger);
+            } else if (gamepad1.left_trigger > 0.1) {
+                intake.setPower(-gamepad1.left_trigger); //launching
+                midtake.setPower(-gamepad1.left_trigger);
 
             } else {
                 intake.setPower(0);
                 midtake.setPower(0);
             }
-            if(panelsGamepad.dpad_down){
+            if(gamepad1.dpad_down){
                 shooter.setPower(-0.2);
             }
-            else if(panelsGamepad.dpad_up){
+            else if(gamepad1.dpad_up){
                 shooter.setPower(0.2);
             }
 

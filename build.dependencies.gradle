@@ -2,7 +2,8 @@ repositories {
     mavenCentral()
     google() // Needed for androidx
     maven { url = "https://mymaven.bylazar.com/releases" }
-    maven { url 'https://repo.dairy.foundation/releases/'}
+    maven { url = 'https://repo.dairy.foundation/releases/'}
+    maven { url = 'https://dairy.foundation'}
 }
 
 dependencies {
@@ -23,6 +24,8 @@ dependencies {
     //pedro
     implementation 'com.pedropathing:revhub:3.0.2'
     implementation 'com.pedropathing:tuning:1.0.3'
+    implementation 'com.pedropathing:revhub:x.y.z'
+
 
     //Ivy
     implementation 'com.pedropathing.ivy:pedro:1.1.1'
